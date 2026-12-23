@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ $text->subject }}</title>
+</head>
+<body style="margin:0; padding:0; background-color:#f1f5f9; font-family:Arial, Helvetica, sans-serif; color:#0f172a;">
+    <div style="display:none; max-height:0; overflow:hidden;">
+        {{ $text->preheader() }}
+    </div>
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f1f5f9; padding:32px 16px;">
+        <tr>
+            <td align="center">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px; background-color:#ffffff; border-radius:16px;">
+                    <tr>
+                        <td style="padding:32px;">
+                            <h1 style="margin:0 0 20px; font-size:22px; line-height:1.3; color:#0f172a;">{{ $text->heading }}</h1>
+
+                            @include('emails.partials.paragraphs', ['paragraphs' => $text->paragraphs('body')])
+
+                            @foreach ($lines as $line)
+                                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px; background-color:#f8fafc; border:1px solid #e2e8f0; border-radius:12px;">
+                                    <tr>
+                                        <td style="padding:14px 16px 4px; font-size:15px; font-weight:bold;">
+                                            Style {{ $line['order']->style }} · {{ $line['order']->item_name }}
+                                        </td>
+                                        <td align="right" style="padding:14px 16px 4px; font-size:12px; color:#b45309; white-space:nowrap;">
+                                            {{ $line['filled'] }} of {{ $total }} filled
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" style="padding:0 16px 4px; font-size:13px; color:#64748b;">
+                                            Order #{{ $line['order']->id }} · {{ $line['order']->customer?->name }} · {{ $line['order']->buyingOffice?->name }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" style="padding:4px 16px 8px; font-size:13px; color:#0f172a;">
+                                            Missing: {{ implode(', ', $line['missing']) }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" style="padding:0 16px 14px;">
+                                            <a href="{{ $line['url'] }}" style="font-size:13px; font-weight:bold; color:#2563eb; text-decoration:none;">{{ $text->button }} &rarr;</a>
+                                        </td>
+                                    </tr>
+                                </table>
+                            @endforeach
+
+                            <div style="height:8px;"></div>
+                            @include('emails.partials.paragraphs', ['paragraphs' => $text->paragraphs('footer'), 'note' => true])
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
